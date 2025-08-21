@@ -269,7 +269,6 @@ Examples:
   python dll_hijack_scanner.py --process notepad.exe
   python dll_hijack_scanner.py --pid 1234
   python dll_hijack_scanner.py --all --output report.json
-  python dll_hijack_scanner.py --defensive-measures
         """
     )
     
@@ -283,9 +282,6 @@ Examples:
     scanner = DLLHijackScanner()
     scanner.print_banner()
     
-    if args.defensive_measures:
-        scanner.show_defensive_measures()
-        return
     
     if not any([args.process, args.pid, args.all]):
         print(f"{Fore.YELLOW}Please specify a target: --process, --pid, or --all{Style.RESET_ALL}")
@@ -307,4 +303,5 @@ Examples:
 
 if __name__ == "__main__":
     main()
+
 
