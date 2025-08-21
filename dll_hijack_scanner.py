@@ -31,12 +31,11 @@ class DLLHijackScanner:
     def print_banner(self):
         banner = f"""
 {Fore.CYAN}╔══════════════════════════════════════════════════════════════╗
-║                 DLL Hijacking Educational Scanner            ║
-║                    For Cybersecurity Training                ║
+║                 DLL Hijacking Scanner            ║
 ╚══════════════════════════════════════════════════════════════╝{Style.RESET_ALL}
 
 {Fore.YELLOW}⚠️  EDUCATIONAL PURPOSES ONLY ⚠️{Style.RESET_ALL}
-This tool is designed for cybersecurity education and authorized testing only.
+This tool is designed for educational purposes  and authorized testing only.
 
 """
         print(banner)
@@ -259,29 +258,7 @@ This tool is designed for cybersecurity education and authorized testing only.
             
             print(f"{Fore.GREEN}Report saved to: {output_file}{Style.RESET_ALL}")
     
-    def show_defensive_measures(self):
-        print(f"\\n{Fore.CYAN}=== DEFENSIVE MEASURES ==={Style.RESET_ALL}\\n")
-        
-        measures = [
-            "1. Use DLL signing and verify signatures before loading",
-            "2. Implement proper DLL search path hardening",
-            "3. Use SetDllDirectory() to specify safe DLL locations",
-            "4. Enable Windows Defender Application Control (WDAC)",
-            "5. Use Process Monitor to audit DLL loading behavior",
-            "6. Implement least-privilege principles",
-            "7. Regular security assessments and penetration testing",
-            "8. Use ASLR and DEP protections",
-            "9. Monitor for suspicious DLL modifications",
-            "10. Educate developers on secure coding practices"
-        ]
-        
-        for measure in measures:
-            print(f"{Fore.GREEN}{measure}{Style.RESET_ALL}")
-        
-        print(f"\\n{Fore.YELLOW}For more information, refer to:{Style.RESET_ALL}")
-        print("• Microsoft Security Advisory on DLL Hijacking")
-        print("• MITRE ATT&CK Framework - T1574.001")
-        print("• OWASP Secure Coding Practices")
+    
 
 def main():
     parser = argparse.ArgumentParser(
@@ -300,7 +277,6 @@ Examples:
     parser.add_argument('--pid', type=int, help='Target process PID to scan')
     parser.add_argument('--all', action='store_true', help='Scan all running processes')
     parser.add_argument('--output', '-o', help='Output report to JSON file')
-    parser.add_argument('--defensive-measures', action='store_true', help='Show defensive recommendations')
     
     args = parser.parse_args()
     
@@ -331,3 +307,4 @@ Examples:
 
 if __name__ == "__main__":
     main()
+
